@@ -1,0 +1,13 @@
+calls,period,treat_pct,control_pct,relative_pct
+all_calls,fall_term,1.45,0.99,0.45
+all_calls,spring_term,-1.49,-1.02,-0.47
+all_calls,thanksgiving_break,-36.16,-21.6,-18.58
+all_calls,winter_break,-30.42,-10.97,-21.85
+all_calls,spring_break,-23.24,-4.99,-19.21
+all_calls,summer_break,-14.31,-1.38,-13.11
+noise,fall_term,9.78,13.58,-3.34
+noise,spring_term,-10.04,-13.93,4.52
+noise,thanksgiving_break,-78.42,-32.2,-68.17
+noise,winter_break,-80.49,-24.16,-74.27
+noise,spring_break,-82.62,13.0,-84.62
+noise,summer_break,-55.78,6.02,-58.29

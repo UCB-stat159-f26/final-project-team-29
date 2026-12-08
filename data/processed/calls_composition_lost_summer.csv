@@ -1,0 +1,16 @@
+,lost_per_day,pct_of_total_lost
+noise,2.585,31.588
+service_assist,0.748,9.141
+traffic_parking,0.738,9.014
+911_unknown,0.721,8.809
+property_crime,0.639,7.803
+disturbance,0.629,7.686
+suspicious_trespass,0.588,7.191
+collision,0.53,6.473
+violent_crime,0.382,4.67
+officer_stop,0.294,3.587
+welfare_mental_health,0.12,1.468
+ordinance_misc_crime,0.117,1.424
+alarm_security,0.088,1.072
+other,0.009,0.106
+domestic,-0.003,-0.031

@@ -1,0 +1,13 @@
+initiator,period,treat_pct,control_pct,relative_pct
+public,fall_term,2.81,1.87,0.91
+public,spring_term,-2.88,-1.92,-0.97
+public,thanksgiving_break,-31.49,-14.0,-20.34
+public,winter_break,-28.82,-6.07,-24.23
+public,spring_break,-26.01,-4.73,-22.34
+public,summer_break,-13.46,0.74,-14.1
+officer,fall_term,-3.4,-1.69,-1.75
+officer,spring_term,3.49,1.73,1.73
+officer,thanksgiving_break,-52.89,-42.64,-17.88
+officer,winter_break,-35.8,-24.31,-15.18
+officer,spring_break,-13.49,-5.47,-8.48
+officer,summer_break,-17.09,-6.94,-10.9

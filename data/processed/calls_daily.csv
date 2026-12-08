@@ -294,7 +294,7 @@ date,period,phase,term,in_session,is_campus_holiday,day_of_week,is_weekend,acade
 2022-10-20,fall_term,instruction,Fall 2022,True,False,Thursday,False,2022-23,208,65,146,62,8,4
 2022-10-21,fall_term,instruction,Fall 2022,True,False,Friday,False,2022-23,194,78,145,49,13,9
 2022-10-22,fall_term,instruction,Fall 2022,True,False,Saturday,True,2022-23,187,74,147,40,15,8
-2022-10-23,fall_term,instruction,Fall 2022,True,False,Sunday,True,2022-23,162,49,127,34,5,3
+2022-10-23,fall_term,instruction,Fall 2022,True,False,Sunday,True,2022-23,162,49,128,34,5,3
 2022-10-24,fall_term,instruction,Fall 2022,True,False,Monday,False,2022-23,167,53,121,46,6,1
 2022-10-25,fall_term,instruction,Fall 2022,True,False,Tuesday,False,2022-23,177,55,118,59,3,0
 2022-10-26,fall_term,instruction,Fall 2022,True,False,Wednesday,False,2022-23,183,62,121,62,1,0
@@ -387,7 +387,7 @@ date,period,phase,term,in_session,is_campus_holiday,day_of_week,is_weekend,acade
 2023-01-21,spring_term,instruction,Spring 2023,True,False,Saturday,True,2022-23,155,65,128,27,5,4
 2023-01-22,spring_term,instruction,Spring 2023,True,False,Sunday,True,2022-23,163,50,118,45,5,3
 2023-01-23,spring_term,instruction,Spring 2023,True,False,Monday,False,2022-23,153,42,117,36,6,4
-2023-01-24,spring_term,instruction,Spring 2023,True,False,Tuesday,False,2022-23,190,68,129,60,3,1
+2023-01-24,spring_term,instruction,Spring 2023,True,False,Tuesday,False,2022-23,190,68,130,60,3,1
 2023-01-25,spring_term,instruction,Spring 2023,True,False,Wednesday,False,2022-23,232,88,164,68,3,3
 2023-01-26,spring_term,instruction,Spring 2023,True,False,Thursday,False,2022-23,204,66,155,49,6,4
 2023-01-27,spring_term,instruction,Spring 2023,True,False,Friday,False,2022-23,208,86,147,61,14,9
@@ -837,7 +837,7 @@ date,period,phase,term,in_session,is_campus_holiday,day_of_week,is_weekend,acade
 2024-04-15,spring_term,instruction,Spring 2024,True,False,Monday,False,2023-24,184,49,132,52,2,1
 2024-04-16,spring_term,instruction,Spring 2024,True,False,Tuesday,False,2023-24,149,40,116,33,0,0
 2024-04-17,spring_term,instruction,Spring 2024,True,False,Wednesday,False,2023-24,171,52,109,62,4,3
-2024-04-18,spring_term,instruction,Spring 2024,True,False,Thursday,False,2023-24,194,54,141,52,7,5
+2024-04-18,spring_term,instruction,Spring 2024,True,False,Thursday,False,2023-24,194,54,142,52,7,5
 2024-04-19,spring_term,instruction,Spring 2024,True,False,Friday,False,2023-24,170,54,127,43,16,14
 2024-04-20,spring_term,instruction,Spring 2024,True,False,Saturday,True,2023-24,153,63,117,36,15,11
 2024-04-21,spring_term,instruction,Spring 2024,True,False,Sunday,True,2023-24,149,48,102,47,6,5
@@ -929,7 +929,7 @@ date,period,phase,term,in_session,is_campus_holiday,day_of_week,is_weekend,acade
 2024-07-16,summer_break,summer_break,,False,False,Tuesday,False,2023-24,175,54,109,66,2,2
 2024-07-17,summer_break,summer_break,,False,False,Wednesday,False,2023-24,170,45,118,52,6,1
 2024-07-18,summer_break,summer_break,,False,False,Thursday,False,2023-24,163,53,116,47,4,3
-2024-07-19,summer_break,summer_break,,False,False,Friday,False,2023-24,154,51,123,29,2,0
+2024-07-19,summer_break,summer_break,,False,False,Friday,False,2023-24,154,51,124,29,2,0
 2024-07-20,summer_break,summer_break,,False,False,Saturday,True,2023-24,155,48,118,37,4,2
 2024-07-21,summer_break,summer_break,,False,False,Sunday,True,2023-24,138,37,112,26,4,2
 2024-07-22,summer_break,summer_break,,False,False,Monday,False,2023-24,141,44,102,39,1,1
@@ -947,7 +947,7 @@ date,period,phase,term,in_session,is_campus_holiday,day_of_week,is_weekend,acade
 2024-08-03,summer_break,summer_break,,False,False,Saturday,True,2024-25,146,54,116,30,7,2
 2024-08-04,summer_break,summer_break,,False,False,Sunday,True,2024-25,144,42,111,33,2,1
 2024-08-05,summer_break,summer_break,,False,False,Monday,False,2024-25,200,49,138,62,2,0
-2024-08-06,summer_break,summer_break,,False,False,Tuesday,False,2024-25,159,52,120,38,3,0
+2024-08-06,summer_break,summer_break,,False,False,Tuesday,False,2024-25,159,52,121,38,3,0
 2024-08-07,summer_break,summer_break,,False,False,Wednesday,False,2024-25,165,50,113,52,2,1
 2024-08-08,summer_break,summer_break,,False,False,Thursday,False,2024-25,159,36,117,42,3,1
 2024-08-09,summer_break,summer_break,,False,False,Friday,False,2024-25,177,52,135,42,2,2
@@ -1123,7 +1123,7 @@ date,period,phase,term,in_session,is_campus_holiday,day_of_week,is_weekend,acade
 2025-01-26,spring_term,instruction,Spring 2025,True,False,Sunday,True,2024-25,163,56,123,40,5,5
 2025-01-27,spring_term,instruction,Spring 2025,True,False,Monday,False,2024-25,158,50,116,42,1,1
 2025-01-28,spring_term,instruction,Spring 2025,True,False,Tuesday,False,2024-25,167,58,132,35,7,6
-2025-01-29,spring_term,instruction,Spring 2025,True,False,Wednesday,False,2024-25,167,56,114,52,4,3
+2025-01-29,spring_term,instruction,Spring 2025,True,False,Wednesday,False,2024-25,167,56,114,53,4,3
 2025-01-30,spring_term,instruction,Spring 2025,True,False,Thursday,False,2024-25,167,68,122,45,3,1
 2025-01-31,spring_term,instruction,Spring 2025,True,False,Friday,False,2024-25,166,60,128,38,7,5
 2025-02-01,spring_term,instruction,Spring 2025,True,False,Saturday,True,2024-25,155,58,125,30,11,7

@@ -31,8 +31,8 @@ DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
              "Saturday", "Sunday"]
 
 # Who started the call, based on the "Source" column.
-PUBLIC_SOURCES = ["Telephone", "911 Call", "OnLine"]
-OFFICER_SOURCES = ["Officer Initiated", "On View"]
+PUBLIC_SOURCES = ["Telephone", "911 Call", "OnLine", "Cellular", "Voice over Internet Protocol"]
+OFFICER_SOURCES = ["Officer Initiated", "On View", "Traffic Stop"]
 
 # Broad call categories. Keys are categories; values are BPD call codes
 # (the part of Call_Type between "CFS " and " - ").

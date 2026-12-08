@@ -1,0 +1,22 @@
+area,day_of_week,semester,break,change (%)
+campus,Monday,50.7,45.66,-9.94
+campus,Tuesday,56.29,48.21,-14.36
+campus,Wednesday,57.15,48.73,-14.75
+campus,Thursday,56.88,48.57,-14.61
+campus,Friday,65.15,49.0,-24.79
+campus,Saturday,63.12,46.59,-26.19
+campus,Sunday,50.72,40.4,-20.34
+rest,Monday,115.77,111.9,-3.35
+rest,Tuesday,124.37,122.92,-1.17
+rest,Wednesday,125.56,118.71,-5.45
+rest,Thursday,123.74,119.18,-3.69
+rest,Friday,123.14,117.74,-4.39
+rest,Saturday,108.22,106.36,-1.71
+rest,Sunday,97.09,94.58,-2.59
+noise_campus,Monday,2.02,0.94,-53.6
+noise_campus,Tuesday,1.99,1.32,-34.0
+noise_campus,Wednesday,2.46,1.22,-50.51
+noise_campus,Thursday,3.46,1.56,-55.08
+noise_campus,Friday,6.76,1.69,-74.92
+noise_campus,Saturday,10.98,3.47,-68.38
+noise_campus,Sunday,5.31,1.66,-68.79

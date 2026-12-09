@@ -1,0 +1,17 @@
+name: bpd-academic-calendar
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  # data and analysis
+  - numpy=1.26
+  - pandas=2.2
+  - scipy=1.13
+  # plotting
+  - matplotlib=3.8
+  # notebooks
+  - jupyterlab
+  - ipykernel
+  - nbconvert
+  # testing
+  - pytest

@@ -1,4 +1,4 @@
-"""Tests for src/collisions.py. Run with: pytest tests/
+"""Tests for collisions.py. Run with: pytest tests/
 """
 import os
 import sys

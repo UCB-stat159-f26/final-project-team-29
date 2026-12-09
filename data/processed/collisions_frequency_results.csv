@@ -1,0 +1,6 @@
+period_group,n_days,n_collisions,mean_daily,sd_daily,rate_ratio,rr_low,rr_high,pct_change
+academic_term,924,2336,2.5281,1.6945,1.0,0.9443,1.059,0.0
+winter_break,94,152,1.617,1.2793,0.6396,0.5428,0.7536,-36.0391
+spring_break,36,62,1.7222,1.2331,0.6812,0.5294,0.8766,-31.8779
+summer_break,387,844,2.1809,1.6613,0.8626,0.7973,0.9333,-13.7358
+thanksgiving_break,20,32,1.6,1.667,0.6329,0.4465,0.8971,-36.7123

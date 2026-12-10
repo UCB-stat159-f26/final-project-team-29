@@ -1,0 +1,2 @@
+analysis,method,reduced_log_likelihood,full_log_likelihood,lr_statistic,degrees_of_freedom,p_value,dispersion
+Day-of-Week Interaction,Poisson Likelihood Ratio Test,-1704.6276901922524,-1702.3015476286328,4.652285127239338,6,0.589118321984164,1.0287622999045698

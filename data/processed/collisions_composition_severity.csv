@@ -1,0 +1,7 @@
+injury_severity,Academic Term,Winter Break,Spring Break,Summer Break,Thanksgiving Break
+No Injury,35.53,36.84,41.94,43.48,40.62
+Possible Injury,11.3,8.55,9.68,7.7,3.12
+Unspecified Injury,16.27,21.71,16.13,14.57,21.88
+Minor Injury,30.95,29.61,25.81,28.55,31.25
+Serious Injury,5.61,3.29,6.45,5.33,3.12
+Fatal,0.34,0.0,0.0,0.36,0.0

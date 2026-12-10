@@ -1,0 +1,5 @@
+term_status,day_type,total_days,total_incidents,daily_rate
+Academic Break,Weekday,367,275,0.7493188010899182
+Academic Break,Weekend,170,136,0.8
+Academic Term,Weekday,676,532,0.7869822485207101
+Academic Term,Weekend,248,205,0.8266129032258065

@@ -1,0 +1,106 @@
+# Police Activity and the UC Berkeley Academic Calendar
+
+STAT 159 final project, team 29.
+
+## Motivation and question
+
+Many UC Berkeley students live in the neighborhoods next to campus, and most of them leave
+town during Thanksgiving, winter break, spring break and the summer. Because the university
+sets these dates in advance, breaks give a repeated, natural change in how many people are
+around, which we use to study police activity in Berkeley.
+
+**Research question:** How do the frequency, composition, and timing of calls for service,
+police use-of-force incidents, and traffic collisions in Berkeley vary across UC Berkeley's
+academic terms and breaks?
+
+The main idea of the analysis is to compare the **campus area** (ZIP codes 94704, 94709 and
+94720) with the **rest of Berkeley** on the same days. Holidays and seasons affect the whole
+city, so a change that happens only near campus is more likely to be related to students.
+
+The full report is in [`main.ipynb`](main.ipynb).
+
+## Main results so far
+
+**Calls for service (2022-2025):**
+
+- During breaks, the campus area has about **13% fewer calls than expected in summer and
+  21-23% fewer** in the other breaks, relative to the rest of the city.
+- This happened in all 17 breaks from 2022 to 2025. ZIP codes far from campus show no
+  similar pattern.
+- The drop is mostly in **noise complaints** (57-86% fewer near campus), in calls from the
+  public, and on Friday and Saturday nights.
+- The pattern is consistent with fewer students being around, but the data cannot show who
+  made each call.
+
+**Use of force** and **traffic collisions:** *to be added.*
+
+## Repository structure
+
+```
+main.ipynb                  main report (reads saved figures and tables only)
+calls_01_data.ipynb         calls for service: data and cleaning
+calls_02_frequency.ipynb    calls for service: number of calls by period
+calls_03_composition.ipynb  calls for service: types of calls and who started them
+calls_04_temporal.ipynb     calls for service: day of week and hour of day
+calls_05_model.ipynb        calls for service: regression model, placebo test,
+                            alternative explanations
+calls.py                    functions used by the calls notebooks
+tests/test_calls.py         tests for calls.py
+scripts/
+  fetch_calls.py            downloads calls for service from the BPD Transparency Hub
+  build_calendar.py         builds the daily academic calendar from registrar dates
+data/
+  raw/                      downloaded data (calls_for_service_2022_2025.csv.gz)
+  calendar/                 academic calendar and the registrar PDFs it is based on
+  processed/                intermediate results saved by the notebooks
+figures/                    figures saved by the notebooks
+environment.yml             conda environment
+```
+
+## Setup
+
+Create and activate the conda environment:
+
+```bash
+conda env create -f environment.yml
+conda activate bpd-academic-calendar
+```
+
+If the environment already exists, update it with
+`conda env update -f environment.yml --prune`.
+
+## Running the analysis
+
+The raw data is already included in the repository, so you can run the notebooks directly.
+Run the calls notebooks in order, since each one uses files saved by the previous ones, and
+then the main report:
+
+```bash
+for nb in calls_01_data calls_02_frequency calls_03_composition calls_04_temporal calls_05_model main; do
+    jupyter nbconvert --to notebook --execute --inplace $nb.ipynb
+done
+```
+
+To rebuild the input data from scratch (optional):
+
+```bash
+python scripts/fetch_calls.py data/raw/calls_for_service_2022_2025.csv.gz   # needs internet
+python scripts/build_calendar.py data/calendar
+```
+
+Note that BPD may update past records, so a new download can differ slightly from the
+version used in our analysis. The calendar script reproduces the saved calendar exactly.
+
+## Testing
+
+```bash
+pytest tests/
+```
+
+## Data sources
+
+- Berkeley Police Department, [BPD Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/):
+  Calls for Service (`callsforservice_csv` feature service).
+- UC Berkeley Office of the Registrar,
+  [academic calendars](https://registrar.berkeley.edu/calendars/academic-calendar/)
+  for 2021-22 through 2025-26.

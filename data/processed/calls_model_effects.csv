@@ -1,0 +1,9 @@
+calls,period,rel_pct,ci_low,ci_high,p_value
+all_calls,thanksgiving_break,-21.817,-28.538,-14.465,0.0
+all_calls,winter_break,-22.641,-28.526,-16.272,0.0
+all_calls,spring_break,-21.015,-24.339,-17.544,0.0
+all_calls,summer_break,-13.219,-16.203,-10.128,0.0
+noise,thanksgiving_break,-69.753,-81.86,-49.565,0.0
+noise,winter_break,-73.719,-80.273,-64.988,0.0
+noise,spring_break,-85.736,-92.227,-73.825,0.0
+noise,summer_break,-57.41,-65.155,-47.943,0.0

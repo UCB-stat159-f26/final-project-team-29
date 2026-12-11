@@ -1,0 +1,6 @@
+period_group,total_days,public_holidays,remaining_days,holiday_share_pct
+academic_term,924,16,908,1.7316017316017316
+thanksgiving_break,20,4,16,20.0
+winter_break,94,8,86,8.51063829787234
+spring_break,36,0,36,0.0
+summer_break,387,12,375,3.10077519379845

@@ -1,0 +1,23 @@
+Contributor: Catherine Zhang
+AI tool: OpenAI ChatGPT
+
+AI assistance was used for:
+- Planning and refining the cross-dataset analytical workflow.
+- Developing and refactoring Python functions and notebook code.
+- Designing unit tests and reviewing test coverage.
+- Reviewing statistical methods, assumptions, and interpretations.
+- Improving function docstrings and explanatory comments.
+- Reviewing the use-of-force analysis and testing infrastructure.
+- Refining written discussions, limitations, and report summaries.
+- Assisting with Git commands, environment configuration,
+  Makefile updates, and reproducibility checks.
+
+Verification:
+- Executed the analytical notebooks and unit tests in JupyterHub.
+- Compared all eleven processed CSV outputs before and after
+  refactoring using numerical equality checks.
+- Verified that all five generated figures remained byte-identical
+  after refactoring.
+- Checked that documentation-only changes preserved executable code.
+- Reviewed numerical findings against the generated analytical outputs.
+- Reviewed and verified the suggested changes before committing them.

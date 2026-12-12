@@ -132,6 +132,9 @@ environment.yml                 conda environment
 Makefile                        commands to set up the environment, run notebooks and tests
 LICENSE                         license for code, text, figures and data
 ai-documentation.txt            how each team member used AI tools
+_quarto.yml                     Quarto website configuration (pages and sidebar)
+index.qmd                       website home page with the Binder badge
+.github/workflows/website.yml   builds the website and deploys it to GitHub Pages
 ```
 
 ## Setup

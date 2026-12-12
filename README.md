@@ -1,6 +1,7 @@
 # Police Activity and the UC Berkeley Academic Calendar
 
 STAT 159 final project, team 29.
+**Website:** https://ucb-stat159-f26.github.io/final-project-team-29/
 
 ## Motivation and question
 

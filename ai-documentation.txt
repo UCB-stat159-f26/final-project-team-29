@@ -224,6 +224,13 @@ Main uses:
        unreliable. I decided to report this as a limitation rather
        than change the data.
 
+  - Build the project website.
+    -> I asked about suggestions on whether to use Quarto or MyST. 
+       It reminded me to include the Binder badge somewhere in the website. 
+       It help pointed out to me that I have to enable the GitHub Pages after 
+       the first deployment failed, and checked that every page and the Binder 
+       badge appear on the site.
+
 Claude suggested changes to both code and text. I reviewed the
 suggestions, reran the notebooks and tests, compared every number in
 the report with the notebook outputs, and made the final decisions

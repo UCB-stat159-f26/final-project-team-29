@@ -182,6 +182,13 @@ make test
 
 This runs all tests in `tests/` and reports test coverage.
 
+## Website
+
+The website is built with [Quarto](https://quarto.org/) from the notebooks and `index.qmd`.
+To preview it locally (requires Quarto), run `quarto preview` in the project folder. The site uses the saved
+notebook outputs, so run `make all` first if you changed any analysis. Every push to `main`
+rebuilds the site and deploys it to GitHub Pages through `.github/workflows/website.yml`.
+
 ## Data sources
 
 - Berkeley Police Department, [BPD Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/):

@@ -1,3 +1,12 @@
+AI Documentation - STAT 159 Final Project, Team 29
+==================================================
+
+Each team member describes their own use of AI tools below.
+
+
+Catherine Zhang
+---------------
+
 Contributor: Catherine Zhang
 AI tool: OpenAI ChatGPT
 
@@ -21,3 +30,113 @@ Verification:
 - Checked that documentation-only changes preserved executable code.
 - Reviewed numerical findings against the generated analytical outputs.
 - Reviewed and verified the suggested changes before committing them.
+
+
+Miranda Zhu
+-----------
+
+Tool: Claude Code, Anthropic
+Model: Claude Opus 5.5
+
+I was responsible for the calls-for-service analysis and the academic
+calendar. I designed the analysis: what to compare, which checks were
+needed, and how to present the results. I used Claude Code to carry
+out the steps I specified, one at a time, and I checked each result
+against the data and decided what to keep.
+
+Main uses:
+  - Draft the calls-for-service code.
+    -> Drafted calls.py, scripts/fetch_calls.py and the five calls
+       notebooks, following my plan to compare the campus area with
+       the rest of Berkeley on the same days.
+
+  - Build the academic calendar.
+    -> Helped write scripts/build_calendar.py, which labels every day
+       from 2022 to 2025 using the dates in the registrar's PDFs.
+
+  - Make the statistical evidence stronger.
+    -> When I questioned whether the conclusion was really supported,
+       helped add the regression model with clustered standard errors,
+       the break-by-break check and the placebo ZIP codes.
+
+  - Simplify and check the notebooks.
+    -> Helped rewrite the notebooks to be shorter and easier to follow,
+       and checked that every number in the text matches the output.
+
+  - Write tests and documentation.
+    -> Helped write tests/test_calls.py, the README, Part 1 of
+       main.ipynb, the LICENSE and this file.
+
+  - Git and teamwork.
+    -> Helped review teammates' pull requests, resolve merge conflicts
+       and clean up my commit history before merging.
+
+Claude suggested changes to both code and text. I reviewed the
+suggestions, checked them by rerunning the notebooks and pytest and by
+comparing results with the registrar PDFs and the BPD data, and made
+the final decisions about the analysis and what to include.
+
+Example Prompts and Outputs
+---------------------------
+
+Representative paraphrases of prompts and responses.
+
+1. Are 1,461 Days Really 1,461 Independent Observations?
+
+   Prompt:
+   "How can you be sure the drop near campus is caused by students
+   leaving? The p-values look too small to be believable."
+
+   Output:
+   Explained that days in the same break are not independent (one
+   quiet week affects all its days), so treating every day as a
+   separate observation makes the evidence look much stronger than it
+   is. Suggested standard errors clustered by academic block, a sign
+   test over the 17 breaks, and the same model on four ZIP codes far
+   from campus. Two of the 16 placebo estimates were significant at
+   5%, which is about what chance alone would give. I decided to
+   report the result as "consistent with fewer students," not as
+   proof, and to list the alternative explanations we cannot rule
+   out, such as less police patrol near campus during breaks.
+
+2. Were the Campus ZIP Codes Chosen After Seeing the Data?
+
+   Prompt:
+   "Check whether everything my notebooks say is actually true."
+
+   Output:
+   Found that notebook 1 said the campus ZIP codes were chosen before
+   looking at the data, which was not accurate: Southside was first
+   considered after an early look at the data. I decided to state
+   this openly and explain the rule we used (all ZIP codes bordering
+   campus), since a hidden data-driven choice would weaken the
+   placebo test. It also found several places where the text did not
+   match the output, which I had corrected.
+
+3. Are the Collision Times Correct?
+
+   Prompt:
+   "Can my teammate's traffic collision pull request be merged?"
+
+   Output:
+   Compared the hour of collisions with the hour of
+   collision-related calls for service. Calls showed the usual
+   late-night pattern, but collisions had almost none at midnight and
+   too many between 3 and 6 AM, which suggests the collision times
+   may be shifted. I decided to merge, since the daily counts by academic period are
+   much less affected than the hour-of-day results, and to flag the
+   timing issue as a follow-up for my teammate.
+
+4. Does the Cross-Dataset Analysis Say More Than the Data Can?
+
+   Prompt:
+   "Review pull request #4."
+
+   Output:
+   Reran the cross-dataset notebooks and confirmed all 11 result
+   tables match. Pointed out that the 56% Thanksgiving drop in use of
+   force is based on only about 7 incidents, and that a citywide
+   comparison cannot separate students leaving from everyone
+   traveling for the holidays, which is the reason my part compares
+   the campus area with the rest of the city. I approved the pull
+   request and listed follow-ups in my review comment.

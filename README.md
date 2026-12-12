@@ -60,58 +60,78 @@ See [cross-dataset comparison](cross_01_comparison.ipynb) and
 ## Repository structure
 
 ```
-main.ipynb                  main report (reads saved figures and tables only)
-calls_01_data.ipynb         calls for service: data and cleaning
-calls_02_frequency.ipynb    calls for service: number of calls by period
-calls_03_composition.ipynb  calls for service: types of calls and who started them
-calls_04_temporal.ipynb     calls for service: day of week and hour of day
-calls_05_model.ipynb        calls for service: regression model, placebo test,
-                            alternative explanations
-calls.py                    functions used by the calls notebooks
-tests/test_calls.py         tests for calls.py
-cross_01_comparison.ipynb   cross-dataset frequency and weekday comparisons
-cross_02_robustness.ipynb    annual, spring break and holiday sensitivity analyses
-cross_dataset.py            reusable cross-dataset analysis functions
-tests/test_cross_dataset.py unit tests for cross_dataset.py
+main.ipynb                      main report (reads saved figures and tables only)
+contributions.ipynb             author contributions and reflections
+
+calls_01_data.ipynb             calls for service: data and cleaning
+calls_02_frequency.ipynb        calls for service: number of calls by period
+calls_03_composition.ipynb      calls for service: types of calls and who started them
+calls_04_temporal.ipynb         calls for service: day of week and hour of day
+calls_05_model.ipynb            calls for service: regression model, placebo test,
+                                alternative explanations
+force_01_data.ipynb             use of force: data and cleaning
+force_02_frequency.ipynb        use of force: number of incidents by period
+force_03_composition.ipynb      use of force: types and levels of force
+force_04_temporal.ipynb         use of force: day of week and time of day
+force_05_report.ipynb           use of force: summary of results
+collisions_01_data.ipynb        traffic collisions: data and cleaning
+collisions_02_frequency.ipynb   traffic collisions: number of collisions by period
+collisions_03_composition.ipynb traffic collisions: severity and causes
+collisions_04_temporal.ipynb    traffic collisions: day of week and hour of day
+cross_01_comparison.ipynb       all three datasets: frequency and weekday comparisons
+cross_02_robustness.ipynb       all three datasets: annual, spring break and holiday checks
+
+calls.py                        functions used by the calls notebooks
+force.py                        functions used by the use-of-force notebooks
+collisions.py                   functions used by the collisions notebooks
+cross_dataset.py                functions used by the cross-dataset notebooks
+tests/                          tests for the four modules above
+
 scripts/
-  fetch_calls.py            downloads calls for service from the BPD Transparency Hub
-  build_calendar.py         builds the daily academic calendar from registrar dates
+  fetch_calls.py                downloads calls for service
+  fetch_force.py                downloads use-of-force incidents
+  fetch_collisions.py           downloads traffic collisions
+  build_calendar.py             builds the daily academic calendar from registrar dates
 data/
-  raw/                      downloaded data (calls_for_service_2022_2025.csv.gz)
-  calendar/                 academic calendar and the registrar PDFs it is based on
-  processed/                intermediate results saved by the notebooks
-figures/                    figures saved by the notebooks
-environment.yml             conda environment
+  raw/                          downloaded data for the three datasets
+  calendar/                     academic calendar and the registrar PDFs it is based on
+  processed/                    intermediate results saved by the notebooks
+figures/                        figures saved by the notebooks
+
+environment.yml                 conda environment
+Makefile                        commands to set up the environment, run notebooks and tests
+LICENSE                         license for code, text, figures and data
+ai-documentation.txt            how each team member used AI tools
 ```
 
 ## Setup
 
-Create and activate the conda environment:
+Create the conda environment (or update it if it already exists) and register it as a
+Jupyter kernel:
 
 ```bash
-conda env create -f environment.yml
+make env
 conda activate bpd-academic-calendar
 ```
-
-If the environment already exists, update it with
-`conda env update -f environment.yml --prune`.
 
 ## Running the analysis
 
 The raw data is already included in the repository, so you can run the notebooks directly.
-Run the calls notebooks in order, since each one uses files saved by the previous ones, and
-then the main report:
+To run all notebooks in order, from the analysis notebooks to the main report:
 
 ```bash
-for nb in calls_01_data calls_02_frequency calls_03_composition calls_04_temporal calls_05_model main; do
-    jupyter nbconvert --to notebook --execute --inplace $nb.ipynb
-done
+make all
 ```
 
-To rebuild the input data from scratch (optional):
+The order matters: each notebook uses files saved by the ones before it, and the
+cross-dataset notebooks use the results of all three datasets.
+
+To rebuild the input data from scratch (optional, needs internet):
 
 ```bash
-python scripts/fetch_calls.py data/raw/calls_for_service_2022_2025.csv.gz   # needs internet
+python scripts/fetch_calls.py data/raw/calls_for_service_2022_2025.csv.gz
+python scripts/fetch_force.py --overwrite
+python scripts/fetch_collisions.py data/raw/traffic_collisions.csv
 python scripts/build_calendar.py data/calendar
 ```
 
@@ -121,13 +141,22 @@ version used in our analysis. The calendar script reproduces the saved calendar 
 ## Testing
 
 ```bash
-pytest tests/
+make test
 ```
+
+This runs all tests in `tests/` and reports test coverage.
 
 ## Data sources
 
 - Berkeley Police Department, [BPD Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/):
-  Calls for Service (`callsforservice_csv` feature service).
+  - Calls for Service (`callsforservice_csv` feature service)
+  - [Use of Force](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/589c81d7e33f49748525c9c9df751ab7/explore)
+  - Traffic Collisions (`Collision_Data_(2011_to_Current)` feature service)
 - UC Berkeley Office of the Registrar,
   [academic calendars](https://registrar.berkeley.edu/calendars/academic-calendar/)
   for 2021-22 through 2025-26.
+
+## License
+
+Code is released under the BSD 3-Clause License, and text and figures under CC BY 4.0.
+See [`LICENSE`](LICENSE) for details, including the terms for the data.

@@ -1,6 +1,9 @@
 # Police Activity and the UC Berkeley Academic Calendar
 
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-29/main)
+
 STAT 159 final project, team 29.
+
 **Website:** https://ucb-stat159-f26.github.io/final-project-team-29/
 
 ## Motivation and question
@@ -20,7 +23,7 @@ city, so a change that happens only near campus is more likely to be related to 
 
 The full report is in [`main.ipynb`](main.ipynb).
 
-## Main results so far
+## Main results
 
 **Calls for service (2022-2025):**
 

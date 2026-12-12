@@ -1,0 +1,24 @@
+---
+title: Police Activity and the UC Berkeley Academic Calendar
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: bpd-academic-calendar
+    language: python
+    name: bpd-academic-calendar
+---
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-29/main)
+
+**Research question:** How do the frequency, composition, and timing of calls for service,
+police use-of-force incidents, and traffic collisions in Berkeley vary across UC Berkeley's
+academic terms and breaks?
+
+Start with the [main report](main.ipynb). The individual analysis notebooks are in the sidebar.
+
+

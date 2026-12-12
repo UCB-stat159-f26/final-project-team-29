@@ -67,6 +67,12 @@ Main uses:
     -> Helped write tests/test_calls.py, the README, Part 1 of
        main.ipynb, the LICENSE and this file.
 
+  - Final report and reproducibility checks.
+    -> Helped draft the conclusion and project-wide limitations from
+       the results of each part, improve figure titles and labels,
+       rerun all notebooks in Makefile order to confirm the results
+       match, and test that the Binder environment builds.
+
   - Git and teamwork.
     -> Helped review teammates' pull requests, resolve merge conflicts
        and clean up my commit history before merging.

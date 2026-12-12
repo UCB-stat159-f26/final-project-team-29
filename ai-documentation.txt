@@ -140,3 +140,117 @@ Representative paraphrases of prompts and responses.
    traveling for the holidays, which is the reason my part compares
    the campus area with the rest of the city. I approved the pull
    request and listed follow-ups in my review comment.
+
+
+Monica Chen
+----------
+
+Tool: Claude
+
+I was responsible for the traffic collisions analysis. I decided what
+to compare, which questions to answer, and which results and
+figures to include in the report. I used Claude to help carry out
+these steps when needed, and I checked each result before keeping it.
+
+Main uses:
+  - Draft the collision code.
+    -> Helped write collisions.py, scripts/fetch_collisions.py and the
+       four collisions notebooks, following the team's research
+       question and the shared academic calendar.
+
+  - Check the data.
+    -> Helped check that the Date and Time fields are local Berkeley
+       time by converting the UTC DateTime field, and look for missing
+       and duplicate records.
+
+  - Statistical analysis.
+    -> Helped compute rate ratios with 95% intervals, run chi-square
+       tests for collision causes and severity, and repeat the
+       frequency comparison on weekdays only, without public holidays
+       and for each year.
+
+  - Figures.
+    -> Helped make the bar, line and heatmap figures. I chose which
+       figure best answers each question for the main report.
+
+  - Tests writing.
+    -> Helped write tests/test_collisions.py. Help rewrote much of the text in my own words to make it clearer and
+       more organized.
+
+  - Follow up on a teammate's review.
+    -> When a teammate raised a concern that the collision times might
+       be shifted, helped me check it by comparing collision times with
+       collision-related calls for service. The times were not shifted
+       overall, but the late-night times in the published data are
+       unreliable. I decided to report this as a limitation rather
+       than change the data.
+
+Claude suggested changes to both code and text. I reviewed the
+suggestions, reran the notebooks and tests, compared every number in
+the report with the notebook outputs, and made the final decisions
+about what to include.
+
+Example Prompts and Outputs
+---------------------------
+
+Representative paraphrases of prompts and responses.
+
+1. Are the Collision Times Correct?
+
+   Prompt:
+   "Find out whether Miranda's concern about the collision times is a
+   data problem from the website source."
+
+   Output:
+   Compared collision times with collision-related calls for service.
+   Found that the times are not shifted overall, but the published
+   data has no midnight-hour records and some early-morning records
+   that look like midnight collisions with incorrect times. It
+   suggested a code fix. I decided not to change the data, since the
+   correct times could not be confirmed and daily counts are not
+   affected, and instead reported it as a limitation.
+
+2. Should I Add Confidence Intervals?
+
+   Prompt:
+   "Should I add confidence intervals to my frequency comparison, or
+   are the average collisions per day enough?"
+
+   Output:
+   Explained that averages alone hide how much each estimate can be
+   trusted, because the breaks have very different numbers of days:
+   summer has 387 days but Thanksgiving only 20. It suggested
+   reporting the rate ratio of each break vs. academic terms with a
+   95% interval from a Poisson approximation, and adding error bars to
+   the bar chart. The intervals showed that all four breaks are lower
+   than terms, since none of them includes 1, but with very different
+   precision: summer's interval is narrow (0.80 to 0.93), while
+   Thanksgiving's is wide (0.45 to 0.90) even though its average drop
+   is the largest. It also noted that the Poisson approximation treats
+   days as independent, so the true uncertainty is probably somewhat
+   larger. I decided to add the intervals, to describe the Thanksgiving
+   result with caution, and to list the independence assumption in my
+   limitations.
+
+3. Choosing Figures for the Main Report.
+
+   Prompt:
+   "Which figures should I choose to include in the main report? Should I
+   replace any of the chosen ones with others from my notebooks?"
+
+   Output:
+   Suggested that the main report follows can follow the Part 1 member style, with one
+   figure per question (frequency, composition, timing), and listed
+   the unused figures (severity, weekday and two heatmaps) as options.
+   I kept the three figures and removed the table because it repeated
+   the numbers already shown on the bar chart.
+
+5. Reviewing the Team's Work.
+
+   Prompt:
+   "Review the pr and check everyone's work on our repo. Is there anything missing?"
+
+   Output:
+   Checked the repo against the assignment requirements. All 95 tests
+   passed and every notebook ran, but the website, the Binder badge
+   and the use-of-force sections were still missing.

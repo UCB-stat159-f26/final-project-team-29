@@ -48,7 +48,7 @@ The full report is in [`main.ipynb`](main.ipynb).
   so the results do not measure an individual's likelihood of experiencing use of force.
 - Short breaks have relatively few incidents, and changes in student presence cannot
   be separated from holidays, seasonality and changes in police activity.
-      
+
 **Traffic collisions (2022-2025):**
 
 - Academic terms average 2.53 collisions per day. Every break is lower. About 36% fewer over

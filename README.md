@@ -87,8 +87,8 @@ These citywide comparisons complement the dataset-specific analyses.
 They describe associations rather than causal effects of student
 presence.
 
-See [cross-dataset comparison](cross_01_comparison.ipynb) and
-[robustness analysis](cross_02_robustness.ipynb).
+See [cross-dataset comparison](notebooks/cross_dataset/cross_01_comparison.ipynb) and
+[robustness analysis](notebooks/cross_dataset/cross_02_robustness.ipynb).
 
 ## Repository structure
 
@@ -96,29 +96,34 @@ See [cross-dataset comparison](cross_01_comparison.ipynb) and
 main.ipynb                      main report (reads saved figures and tables only)
 contributions.ipynb             author contributions and reflections
 
-calls_01_data.ipynb             calls for service: data and cleaning
-calls_02_frequency.ipynb        calls for service: number of calls by period
-calls_03_composition.ipynb      calls for service: types of calls and who started them
-calls_04_temporal.ipynb         calls for service: day of week and hour of day
-calls_05_model.ipynb            calls for service: regression model, placebo test,
-                                alternative explanations
-force_01_data.ipynb             use of force: data and cleaning
-force_02_frequency.ipynb        use of force: number of incidents by period
-force_03_composition.ipynb      use of force: types and levels of force
-force_04_temporal.ipynb         use of force: day of week and weekday/weekend patterns
-force_05_report.ipynb           use of force: summary of results
-collisions_01_data.ipynb        traffic collisions: data and cleaning
-collisions_02_frequency.ipynb   traffic collisions: number of collisions by period
-collisions_03_composition.ipynb traffic collisions: severity and causes
-collisions_04_temporal.ipynb    traffic collisions: day of week and hour of day
-cross_01_comparison.ipynb       all three datasets: frequency and weekday comparisons
-cross_02_robustness.ipynb       all three datasets: annual, spring break and holiday checks
+notebooks/                      analysis notebooks, run in this order:
+  calls/                        Part 1: calls for service
+    calls_01_data.ipynb             data and cleaning
+    calls_02_frequency.ipynb        number of calls by period
+    calls_03_composition.ipynb      types of calls and who started them
+    calls_04_temporal.ipynb         day of week and hour of day
+    calls_05_model.ipynb            regression model, placebo test, alternative explanations
+  force/                        Part 2: use of force
+    force_01_data.ipynb             data and cleaning
+    force_02_frequency.ipynb        number of incidents by period
+    force_03_composition.ipynb      types and levels of force
+    force_04_temporal.ipynb         day of week and weekday/weekend patterns
+    force_05_report.ipynb           summary of results
+  collisions/                   Part 3: traffic collisions
+    collisions_01_data.ipynb        data and cleaning
+    collisions_02_frequency.ipynb   number of collisions by period
+    collisions_03_composition.ipynb severity and causes
+    collisions_04_temporal.ipynb    day of week and hour of day
+  cross_dataset/                Part 4: all three datasets together
+    cross_01_comparison.ipynb       frequency and weekday comparisons
+    cross_02_robustness.ipynb       annual, spring break and holiday checks
 
-calls.py                        functions used by the calls notebooks
-force.py                        functions used by the use-of-force notebooks
-collisions.py                   functions used by the collisions notebooks
-cross_dataset.py                functions used by the cross-dataset notebooks
-tests/                          tests for the four modules above
+src/                            functions used by the notebooks
+  calls.py                      calls for service
+  force.py                      use of force
+  collisions.py                 traffic collisions
+  cross_dataset.py              cross-dataset comparison
+tests/                          tests for the four modules in src/
 
 scripts/
   fetch_calls.py                downloads calls for service

@@ -13,22 +13,22 @@ env:
 
 # Execute notebooks in dependency order.
 all:
-	$(EXECUTE) calls_01_data.ipynb
-	$(EXECUTE) calls_02_frequency.ipynb
-	$(EXECUTE) calls_03_composition.ipynb
-	$(EXECUTE) calls_04_temporal.ipynb
-	$(EXECUTE) calls_05_model.ipynb
-	$(EXECUTE) force_01_data.ipynb
-	$(EXECUTE) force_02_frequency.ipynb
-	$(EXECUTE) force_03_composition.ipynb
-	$(EXECUTE) force_04_temporal.ipynb
-	$(EXECUTE) force_05_report.ipynb
-	$(EXECUTE) collisions_01_data.ipynb
-	$(EXECUTE) collisions_02_frequency.ipynb
-	$(EXECUTE) collisions_03_composition.ipynb
-	$(EXECUTE) collisions_04_temporal.ipynb
-	$(EXECUTE) cross_01_comparison.ipynb
-	$(EXECUTE) cross_02_robustness.ipynb
+	$(EXECUTE) notebooks/calls/calls_01_data.ipynb
+	$(EXECUTE) notebooks/calls/calls_02_frequency.ipynb
+	$(EXECUTE) notebooks/calls/calls_03_composition.ipynb
+	$(EXECUTE) notebooks/calls/calls_04_temporal.ipynb
+	$(EXECUTE) notebooks/calls/calls_05_model.ipynb
+	$(EXECUTE) notebooks/force/force_01_data.ipynb
+	$(EXECUTE) notebooks/force/force_02_frequency.ipynb
+	$(EXECUTE) notebooks/force/force_03_composition.ipynb
+	$(EXECUTE) notebooks/force/force_04_temporal.ipynb
+	$(EXECUTE) notebooks/force/force_05_report.ipynb
+	$(EXECUTE) notebooks/collisions/collisions_01_data.ipynb
+	$(EXECUTE) notebooks/collisions/collisions_02_frequency.ipynb
+	$(EXECUTE) notebooks/collisions/collisions_03_composition.ipynb
+	$(EXECUTE) notebooks/collisions/collisions_04_temporal.ipynb
+	$(EXECUTE) notebooks/cross_dataset/cross_01_comparison.ipynb
+	$(EXECUTE) notebooks/cross_dataset/cross_02_robustness.ipynb
 	$(EXECUTE) main.ipynb
 
 # Run the full test suite with coverage.

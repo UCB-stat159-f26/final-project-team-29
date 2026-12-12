@@ -2,6 +2,7 @@ project:
   type: website
   render:
     - "*.ipynb"
+    - "notebooks/*/*.ipynb"
     - index.qmd
 
 execute:
@@ -22,13 +23,13 @@ website:
       - href: main.ipynb
         text: Main report
       - section: "Calls for Service"
-        contents: "calls_*.ipynb"
+        contents: "notebooks/calls/*.ipynb"
       - section: "Use of Force"
-        contents: "force_*.ipynb"
+        contents: "notebooks/force/*.ipynb"
       - section: "Traffic Collisions"
-        contents: "collisions_*.ipynb"
+        contents: "notebooks/collisions/*.ipynb"
       - section: "Cross-Dataset"
-        contents: "cross_*.ipynb"
+        contents: "notebooks/cross_dataset/*.ipynb"
       - contributions.ipynb
 format:
   html:

@@ -34,6 +34,29 @@ The full report is in [`main.ipynb`](main.ipynb).
 
 **Use of force** and **traffic collisions:** *to be added.*
 
+**Cross-dataset comparison and robustness (2022-2025):**
+
+- Calls for service and traffic collisions have lower average daily
+  counts during every academic break, with declines in all 16
+  year-by-break comparisons for each dataset.
+- Thanksgiving shows the largest pooled reductions across all three
+  datasets: 26.4% for calls, 56.1% for use of force, and 36.7%
+  for collisions.
+- Use-of-force patterns are less consistent. The spring break
+  estimate changes from +14.9% using the full-term baseline
+  to -0.3% using a local baseline.
+- Excluding public holidays preserves the direction of all 12
+  incident-type-by-break comparisons.
+- Weekly patterns remain broadly similar for calls and collisions
+  across academic terms and breaks.
+
+These citywide comparisons complement the dataset-specific analyses.
+They describe associations rather than causal effects of student
+presence.
+
+See [cross-dataset comparison](cross_01_comparison.ipynb) and
+[robustness analysis](cross_02_robustness.ipynb).
+
 ## Repository structure
 
 ```
@@ -46,6 +69,10 @@ calls_05_model.ipynb        calls for service: regression model, placebo test,
                             alternative explanations
 calls.py                    functions used by the calls notebooks
 tests/test_calls.py         tests for calls.py
+cross_01_comparison.ipynb   cross-dataset frequency and weekday comparisons
+cross_02_robustness.ipynb    annual, spring break and holiday sensitivity analyses
+cross_dataset.py            reusable cross-dataset analysis functions
+tests/test_cross_dataset.py unit tests for cross_dataset.py
 scripts/
   fetch_calls.py            downloads calls for service from the BPD Transparency Hub
   build_calendar.py         builds the daily academic calendar from registrar dates

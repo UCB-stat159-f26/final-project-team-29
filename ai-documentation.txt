@@ -3,15 +3,28 @@ AI Documentation - STAT 159 Final Project, Team 29
 
 Each team member describes their own use of AI tools below.
 
+Personal reflections: each team member wrote their own personal
+reflection. AI tools were used only to suggest improvements and
+revise grammar and wording; the content and ideas are our own.
+
+All other work: we chose the research question, designed each
+analysis, and decided which methods, results and figures to report.
+We used AI tools as assistants to discuss options and to help carry
+out the steps we chose, drafting and revising code and text under
+our direction. We reviewed and tested every suggestion, changed or
+rejected those that did not fit our analysis, and made all final
+decisions. We take full responsibility for the content of this
+project.
+
 
 Catherine Zhang
 ---------------
 
-Contributor: Catherine Zhang
-AI tool: OpenAI ChatGPT
+Tool: OpenAI ChatGPT
 
 AI assistance was used for:
-- Planning and refining the cross-dataset analytical workflow.
+- Discussing options for the cross-dataset analytical workflow;
+  I decided on the final workflow.
 - Developing and refactoring Python functions and notebook code.
 - Designing unit tests and reviewing test coverage.
 - Reviewing statistical methods, assumptions, and interpretations.
@@ -23,7 +36,7 @@ AI assistance was used for:
 
 Verification:
 - Executed the analytical notebooks and unit tests in JupyterHub.
-- Compared all eleven processed CSV outputs before and after
+- Compared all 11 processed CSV outputs before and after
   refactoring using numerical equality checks.
 - Verified that all five generated figures remained byte-identical
   after refactoring.
@@ -46,7 +59,7 @@ against the data and decided what to keep.
 
 Main uses:
   - Draft the calls-for-service code.
-    -> Drafted calls.py, scripts/fetch_calls.py and the five calls
+    -> Drafted src/calls.py, scripts/fetch_calls.py and the five calls
        notebooks, following my plan to compare the campus area with
        the rest of Berkeley on the same days.
 
@@ -74,8 +87,9 @@ Main uses:
        match, and test that the Binder environment builds.
 
   - Git and teamwork.
-    -> Helped review teammates' pull requests, resolve merge conflicts
-       and clean up my commit history before merging.
+    -> Helped review teammates' pull requests, resolve merge conflicts,
+       clean up my commit history before merging, and reorganize the
+       repository into notebooks/ and src/ folders.
 
 Claude suggested changes to both code and text. I reviewed the
 suggestions, checked them by rerunning the notebooks and pytest and by
@@ -100,10 +114,11 @@ Representative paraphrases of prompts and responses.
    is. Suggested standard errors clustered by academic block, a sign
    test over the 17 breaks, and the same model on four ZIP codes far
    from campus. Two of the 16 placebo estimates were significant at
-   5%, which is about what chance alone would give. I decided to
-   report the result as "consistent with fewer students," not as
-   proof, and to list the alternative explanations we cannot rule
-   out, such as less police patrol near campus during breaks.
+   5%. About 0.8 would be expected by chance, and getting two or more
+   is not unusual under chance alone (probability about 19%). I
+   decided to report the result as "consistent with fewer students,"
+   not as proof, and to list the alternative explanations we cannot
+   rule out, such as less police patrol near campus during breaks.
 
 2. Were the Campus ZIP Codes Chosen After Seeing the Data?
 
@@ -117,7 +132,7 @@ Representative paraphrases of prompts and responses.
    this openly and explain the rule we used (all ZIP codes bordering
    campus), since a hidden data-driven choice would weaken the
    placebo test. It also found several places where the text did not
-   match the output, which I had corrected.
+   match the output, which I then corrected.
 
 3. Are the Collision Times Correct?
 
@@ -128,10 +143,13 @@ Representative paraphrases of prompts and responses.
    Compared the hour of collisions with the hour of
    collision-related calls for service. Calls showed the usual
    late-night pattern, but collisions had almost none at midnight and
-   too many between 3 and 6 AM, which suggests the collision times
-   may be shifted. I decided to merge, since the daily counts by academic period are
-   much less affected than the hour-of-day results, and to flag the
-   timing issue as a follow-up for my teammate.
+   too many between 3 and 6 AM, which suggested the collision times
+   might be shifted. I decided to merge, since the daily counts by
+   academic period are much less affected than the hour-of-day
+   results, and to flag the timing issue as a follow-up for my
+   teammate. Monica's follow-up check later found that the times are
+   not shifted overall; only the late-night records are unreliable,
+   which she reports as a limitation.
 
 4. Does the Cross-Dataset Analysis Say More Than the Data Can?
 
@@ -147,22 +165,23 @@ Representative paraphrases of prompts and responses.
    the campus area with the rest of the city. I approved the pull
    request and listed follow-ups in my review comment.
 
+
 Chunmin Zheng
 -------------
 
-Contributor: Chunmin Zheng
-AI tool: OpenAI ChatGPT
+Tool: OpenAI ChatGPT
 
 AI assistance was used for:
-- Breaking down the research question into frequency,
-  composition, and temporal analyses.
+- Discussing ways to break down the research question; I chose
+  to focus on frequency, composition, and temporal analyses.
 - Generating and revising Python code to identify unique
   incidents, calculate daily incident rates, and include
   days with zero recorded incidents.
-- Selecting and implementing statistical methods for comparing
-  incident rates, force levels, force types, and weekly patterns.
+- Comparing statistical methods for incident rates, force
+  levels, force types, and weekly patterns; I chose which ones
+  to use, and AI helped implement them.
 - Creating figures and improving their readability.
-- Organizing notebook code into reusable functions in force.py
+- Organizing notebook code into reusable functions in src/force.py
   and developing tests for individual functions.
 - Troubleshooting the BPD data download endpoint and developing
   scripts/fetch_force.py.
@@ -171,7 +190,9 @@ AI assistance was used for:
 - Reviewing statistical interpretations and identifying
   limitations related to small sample sizes and observational data.
 - Drafting and revising notebook explanations, the main report,
-  README, author contributions, and personal reflection.
+  README, and author contributions.
+- Suggesting revisions to my personal reflection, which I wrote
+  myself.
 - Providing guidance on Git operations, including staging files,
   organizing commits, synchronizing branches, and pull requests.
 
@@ -181,26 +202,27 @@ Verification:
 - Checked the distinction between individual force records
   and unique incidents to avoid double counting.
 - Ran all 26 use-of-force unit tests successfully and
-  obtained 91% statement coverage for force.py.
+  obtained 91% statement coverage for src/force.py.
 - Compared the automatically downloaded data with the
   original dataset and confirmed that they matched.
 - Checked file changes and notebook outputs before committing
   the final updates to the repository.
 
-Monica Chen
-----------
 
-Tool: Claude
+Monica Chen
+-----------
+
+Tool: Claude, Anthropic
 
 I was responsible for the traffic collisions analysis. I decided what
-to compare, which questions to answer, and which results and
-figures to include in the report. I used Claude to help carry out
-these steps when needed, and I checked each result before keeping it.
+to compare, which questions to answer, and which results and figures
+to include in the report. I used Claude to help carry out these steps
+when needed, and I checked each result before keeping it.
 
 Main uses:
   - Draft the collision code.
-    -> Helped write collisions.py, scripts/fetch_collisions.py and the
-       four collisions notebooks, following the team's research
+    -> Helped write src/collisions.py, scripts/fetch_collisions.py and
+       the four collisions notebooks, following the team's research
        question and the shared academic calendar.
 
   - Check the data.
@@ -218,9 +240,12 @@ Main uses:
     -> Helped make the bar, line and heatmap figures. I chose which
        figure best answers each question for the main report.
 
-  - Tests writing.
-    -> Helped write tests/test_collisions.py. Help rewrote much of the text in my own words to make it clearer and
-       more organized.
+  - Write tests.
+    -> Helped write tests/test_collisions.py.
+
+  - Revise text.
+    -> Suggested ways to make my notebook text clearer and better
+       organized. I rewrote the final text in my own words.
 
   - Follow up on a teammate's review.
     -> When a teammate raised a concern that the collision times might
@@ -231,10 +256,10 @@ Main uses:
        than change the data.
 
   - Build the project website.
-    -> I asked about suggestions on whether to use Quarto or MyST. 
-       It reminded me to include the Binder badge somewhere in the website. 
-       It help pointed out to me that I have to enable the GitHub Pages after 
-       the first deployment failed, and checked that every page and the Binder 
+    -> Helped me compare Quarto and MyST; I chose Quarto.
+       Reminded me to include the Binder badge on the website, pointed
+       out that GitHub Pages had to be enabled after the first
+       deployment failed, and checked that every page and the Binder
        badge appear on the site.
 
 Claude suggested changes to both code and text. I reviewed the
@@ -280,29 +305,32 @@ Representative paraphrases of prompts and responses.
    Thanksgiving's is wide (0.45 to 0.90) even though its average drop
    is the largest. It also noted that the Poisson approximation treats
    days as independent, so the true uncertainty is probably somewhat
-   larger. I decided to add the intervals, to describe the Thanksgiving
-   result with caution, and to list the independence assumption in my
-   limitations.
+   larger. I decided to add the intervals, to describe the
+   Thanksgiving result with caution, and to list the independence
+   assumption in my limitations.
 
 3. Choosing Figures for the Main Report.
 
    Prompt:
-   "Which figures should I choose to include in the main report? Should I
-   replace any of the chosen ones with others from my notebooks?"
+   "Which figures should I choose to include in the main report?
+   Should I replace any of the chosen ones with others from my
+   notebooks?"
 
    Output:
-   Suggested that the main report follows can follow the Part 1 member style, with one
-   figure per question (frequency, composition, timing), and listed
-   the unused figures (severity, weekday and two heatmaps) as options.
-   I kept the three figures and removed the table because it repeated
-   the numbers already shown on the bar chart.
+   Suggested that the main report could follow the same style as
+   Part 1, with one figure per question (frequency, composition,
+   timing), and listed the unused figures (severity, weekday and two
+   heatmaps) as options. I kept the three figures and removed the
+   table because it repeated the numbers already shown on the bar
+   chart.
 
-5. Reviewing the Team's Work.
+4. Reviewing the Team's Work.
 
    Prompt:
-   "Review the pr and check everyone's work on our repo. Is there anything missing?"
+   "Review the PR and check everyone's work on our repo. Is there
+   anything missing?"
 
    Output:
    Checked the repo against the assignment requirements. All 95 tests
    passed and every notebook ran, but the website, the Binder badge
-   and the use-of-force sections were still missing.
+   and the use-of-force sections were still missing at that point.

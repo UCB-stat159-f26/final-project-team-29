@@ -32,7 +32,21 @@ The full report is in [`main.ipynb`](main.ipynb).
 - The pattern is consistent with fewer students being around, but the data cannot show who
   made each call.
 
-**Use of force** and **traffic collisions:** *to be added.*
+**Use of force** *to be added.*
+
+**Traffic collisions (2022-2025):**
+
+- Academic terms average 2.53 collisions per day. Every break is lower. About 36% fewer over
+  winter break and Thanksgiving, 32% fewer over spring break and 14% fewer in summer. The drop
+  also holds on weekdays only and in every year from 2022 to 2025.
+- Summer has the smallest drop, likely because summer sessions, internships and tourists keep
+  traffic closer to normal.
+- The causes of collisions stay mostly the same between terms and breaks. Turning/signaling
+  and speed law violations are the top two causes in both periods.
+- During terms there is an extra spike in collisions around 8 AM that is absent during breaks,
+  likely reflecting the morning commute to class.
+- These patterns are consistent with less student travel during breaks, but holidays, weather
+  and travel seasons also change at the same time, so they do not prove a causal effect.
 
 **Cross-dataset comparison and robustness (2022-2025):**
 

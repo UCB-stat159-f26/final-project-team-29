@@ -28,3 +28,6 @@ website:
       - section: "Cross-Dataset"
         contents: "cross_*.ipynb"
       - contributions.ipynb
+format:
+  html:
+    code-fold: true

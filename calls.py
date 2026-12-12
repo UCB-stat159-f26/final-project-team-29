@@ -414,6 +414,26 @@ def break_by_break(daily, treat_col, control_col):
     return pd.DataFrame(rows)
 
 
+# Call category names used in the code -> names shown to readers in figures.
+CATEGORY_LABELS = {
+    "noise": "Noise",
+    "disturbance": "Disturbance",
+    "domestic": "Domestic",
+    "violent_crime": "Violent crime",
+    "property_crime": "Property crime",
+    "collision": "Collision",
+    "traffic_parking": "Traffic and parking",
+    "officer_stop": "Officer stop",
+    "alarm_security": "Alarm and security",
+    "suspicious_trespass": "Suspicious person or trespass",
+    "welfare_mental_health": "Welfare and mental health",
+    "911_unknown": "911 hang-up or unknown",
+    "service_assist": "Service and assistance",
+    "ordinance_misc_crime": "Ordinance and other crime",
+    "other": "Other",
+}
+
+
 # Column names used in the code -> names shown to readers in tables.
 READABLE_NAMES = {
     "treat_pct": "Campus area (%)",

@@ -227,3 +227,9 @@ def test_real_data_coverage():
     assert df["date"].max() <= pd.Timestamp("2025-12-31")
     assert (calls.daily_counts(df, cal)["n_calls"] > 0).all()
     assert (df["category"] == "other").mean() < 0.01  # nearly all calls categorized
+
+
+def test_every_category_has_a_label():
+    for cat in calls.CALL_CATEGORIES:
+        assert cat in calls.CATEGORY_LABELS
+

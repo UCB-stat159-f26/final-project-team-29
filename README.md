@@ -32,7 +32,22 @@ The full report is in [`main.ipynb`](main.ipynb).
 - The pattern is consistent with fewer students being around, but the data cannot show who
   made each call.
 
-**Use of force** *to be added.*
+**Use of force (2022-2025):**
+
+- Academic terms average 0.80 incidents per day. Thanksgiving shows the largest drop at
+  **56.1%**, followed by winter break at 16%. Summer barely changes, while spring break
+  has 14.9% more incidents per day.
+- Thanksgiving is the only break whose 95% rate ratio confidence interval excludes 1,
+  although this comparison is based on only seven incidents and is not adjusted for
+  multiple comparisons.
+- The levels and types of force stay mostly the same across academic periods, with
+  no statistically significant differences in either permutation test.
+- Sundays have the highest daily incident rate. Weekends have slightly more incidents
+  than weekdays, but weekly patterns do not differ significantly between terms and breaks.
+- We compare incidents per calendar day rather than per resident or police encounter,
+  so the results do not measure an individual's likelihood of experiencing use of force.
+- Short breaks have relatively few incidents, and changes in student presence cannot
+  be separated from holidays, seasonality and changes in police activity.
 
 **Traffic collisions (2022-2025):**
 
@@ -86,7 +101,7 @@ calls_05_model.ipynb            calls for service: regression model, placebo tes
 force_01_data.ipynb             use of force: data and cleaning
 force_02_frequency.ipynb        use of force: number of incidents by period
 force_03_composition.ipynb      use of force: types and levels of force
-force_04_temporal.ipynb         use of force: day of week and time of day
+force_04_temporal.ipynb         use of force: day of week and weekday/weekend patterns
 force_05_report.ipynb           use of force: summary of results
 collisions_01_data.ipynb        traffic collisions: data and cleaning
 collisions_02_frequency.ipynb   traffic collisions: number of collisions by period

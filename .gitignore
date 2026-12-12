@@ -12,3 +12,7 @@ htmlcov/
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
+
+# Quarto website build output
+_site/
+.quarto/

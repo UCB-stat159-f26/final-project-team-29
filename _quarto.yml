@@ -17,8 +17,10 @@ website:
         text: Main report
   sidebar:
     contents:
-      - index.qmd
-      - main.ipynb
+      - href: index.qmd
+        text: Home
+      - href: main.ipynb
+        text: Main report
       - section: "Calls for Service"
         contents: "calls_*.ipynb"
       - section: "Use of Force"

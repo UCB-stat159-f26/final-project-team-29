@@ -221,3 +221,92 @@ def test_weekly_interaction_test():
     assert statistic >= 0
     assert 0 <= p <= 1
     assert dispersion > 0
+
+
+# Input validation and edge cases
+
+def test_aggregate_rejects_missing_date(cleaned):
+    data = cleaned.copy()
+    data.loc[data.index[0], "date"] = pd.NaT
+    with pytest.raises(ValueError, match="Missing incident dates"):
+        force.aggregate_force_incidents(data)
+
+
+def test_daily_counts_reject_duplicate_incidents(cleaned, calendar):
+    incidents = force.aggregate_force_incidents(cleaned)
+    incidents = pd.concat([incidents, incidents.iloc[:1]], ignore_index=True)
+    with pytest.raises(ValueError, match="Incident numbers must be unique"):
+        force.daily_force_counts(incidents, calendar)
+
+
+def test_daily_counts_reject_unmatched_dates(cleaned, calendar):
+    incidents = force.aggregate_force_incidents(cleaned)
+    with pytest.raises(ValueError, match="Daily counts do not match"):
+        force.daily_force_counts(incidents, calendar.iloc[:1])
+
+
+@pytest.mark.parametrize("rate", [0, -1, np.nan])
+def test_relative_change_rejects_invalid_baseline(daily, rate):
+    frequency = force.frequency_by_period(daily, ["academic_term", "winter_break"])
+    frequency.loc["academic_term", "daily_rate"] = rate
+    with pytest.raises(ValueError, match="Baseline rate must be positive"):
+        force.relative_frequency_change(frequency)
+
+
+@pytest.mark.parametrize("alpha", [0, 1, -0.05, 1.05])
+def test_poisson_intervals_reject_invalid_alpha(alpha):
+    frequency = pd.DataFrame({"total_incidents": [4], "total_days": [2]})
+    with pytest.raises(ValueError, match="Alpha must be between 0 and 1"):
+        force.poisson_rate_intervals(frequency, alpha=alpha)
+
+
+@pytest.mark.parametrize("days", [0, -1, np.nan])
+def test_poisson_intervals_reject_invalid_days(days):
+    frequency = pd.DataFrame({"total_incidents": [4], "total_days": [days]})
+    with pytest.raises(ValueError, match="Observation days must be positive"):
+        force.poisson_rate_intervals(frequency)
+
+
+@pytest.mark.parametrize("count", [-1, 1.5, np.nan])
+def test_poisson_intervals_reject_invalid_counts(count):
+    frequency = pd.DataFrame({"total_incidents": [count], "total_days": [2]})
+    with pytest.raises(ValueError, match="Incident counts must be nonnegative integers"):
+        force.poisson_rate_intervals(frequency)
+
+
+@pytest.mark.parametrize("column, value", [
+    ("daily_rate", 0), ("daily_rate", -1), ("daily_rate", np.nan),
+    ("total_incidents", 0), ("total_incidents", -1), ("total_incidents", np.nan),
+])
+def test_rate_ratio_rejects_invalid_inputs(daily, column, value):
+    frequency = force.frequency_by_period(daily, ["academic_term", "winter_break"])
+    frequency.loc["winter_break", column] = value
+    with pytest.raises(ValueError, match="Rate ratios require positive rates and counts"):
+        force.rate_ratio_intervals(frequency)
+
+
+@pytest.mark.parametrize("column, value", [
+    ("Incident Number", "B"),
+    ("Use of Force Type", "Z"),
+    ("Use of Force Level", "Level 4"),
+])
+def test_prepare_force_records_rejects_conflicts(cleaned, calendar, column, value):
+    incidents = force.merge_academic_calendar(force.aggregate_force_incidents(cleaned), calendar)
+    duplicate = cleaned.iloc[:1].copy()
+    duplicate[column] = value
+    records = pd.concat([cleaned, duplicate], ignore_index=True)
+    with pytest.raises(ValueError, match="Conflicting values within force numbers"):
+        force.prepare_force_records(records, incidents)
+
+
+def test_prepare_force_records_rejects_unmatched_incidents(cleaned, calendar):
+    incidents = force.merge_academic_calendar(force.aggregate_force_incidents(cleaned), calendar)
+    with pytest.raises(ValueError, match="Unmatched force records"):
+        force.prepare_force_records(cleaned, incidents.iloc[:1])
+
+
+def test_group_force_types_rejects_missing_types(cleaned):
+    data = cleaned.copy()
+    data.loc[data.index[0], "Use of Force Type"] = None
+    with pytest.raises(ValueError, match="Missing force types must be handled explicitly"):
+        force.group_force_types(data, ["X"])

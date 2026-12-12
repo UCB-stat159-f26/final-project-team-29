@@ -140,3 +140,43 @@ Representative paraphrases of prompts and responses.
    traveling for the holidays, which is the reason my part compares
    the campus area with the rest of the city. I approved the pull
    request and listed follow-ups in my review comment.
+
+Chunmin Zheng
+-------------
+
+Contributor: Chunmin Zheng
+AI tool: OpenAI ChatGPT
+
+AI assistance was used for:
+- Breaking down the research question into frequency,
+  composition, and temporal analyses.
+- Generating and revising Python code to identify unique
+  incidents, calculate daily incident rates, and include
+  days with zero recorded incidents.
+- Selecting and implementing statistical methods for comparing
+  incident rates, force levels, force types, and weekly patterns.
+- Creating figures and improving their readability.
+- Organizing notebook code into reusable functions in force.py
+  and developing tests for individual functions.
+- Troubleshooting the BPD data download endpoint and developing
+  scripts/fetch_force.py.
+- Resolving notebook execution errors and issues involving
+  function imports, file paths, and test configuration.
+- Reviewing statistical interpretations and identifying
+  limitations related to small sample sizes and observational data.
+- Drafting and revising notebook explanations, the main report,
+  README, author contributions, and personal reflection.
+- Providing guidance on Git operations, including staging files,
+  organizing commits, synchronizing branches, and pull requests.
+
+Verification:
+- Ran the suggested code in JupyterHub and inspected the
+  resulting tables, figures, and statistical outputs.
+- Checked the distinction between individual force records
+  and unique incidents to avoid double counting.
+- Ran all 26 use-of-force unit tests successfully and
+  obtained 91% statement coverage for force.py.
+- Compared the automatically downloaded data with the
+  original dataset and confirmed that they matched.
+- Checked file changes and notebook outputs before committing
+  the final updates to the repository.

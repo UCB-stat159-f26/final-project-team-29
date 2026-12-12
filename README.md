@@ -32,8 +32,19 @@ The full report is in [`main.ipynb`](main.ipynb).
 - The pattern is consistent with fewer students being around, but the data cannot show who
   made each call.
 
-**Use of force** *to be added.*
+**Use of force (2022-2025):**
 
+- Academic terms average 0.80 incidents per day. Thanksgiving shows the largest drop at
+  **56.1%**, followed by winter break at 16%. Summer barely changes, while spring break
+  has 14.9% more incidents per day.
+- Thanksgiving is the only break whose 95% rate ratio confidence interval excludes 1,
+  although this comparison is based on only seven incidents and is not adjusted for
+  multiple comparisons.
+- The levels and types of force stay mostly the same across academic periods, with
+  no statistically significant differences in either permutation test.
+- Sundays have the highest daily incident rate. Weekends have slightly more incidents
+  than weekdays, but weekly patterns do not differ significantly between terms and breaks.
+      
 **Traffic collisions (2022-2025):**
 
 - Academic terms average 2.53 collisions per day. Every break is lower. About 36% fewer over
